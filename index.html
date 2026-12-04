@@ -272,7 +272,7 @@
             application a fallback name and set of icons.
           </p>
           <pre class="example html" title="Linking to a manifest">
-            &lt;!doctype&gt;
+            &lt;!doctype html&gt;
             &lt;html&gt;
             &lt;title&gt;Racer 3K&lt;/title&gt;
 
@@ -313,7 +313,7 @@
             two different formats. One is explicitly marked as WebP through the
             `type` member. If the user agent doesn't support WebP, it can fall
             back to the second icon of the same size. The <a>MIME type</a> of
-            this icon can then be either determined via a HTTP header, or can
+            this icon can then be either determined via an HTTP header, or can
             be <a data-lt="computed mime type">sniffed</a> by the user agent
             once the first few bytes of the icon are received.
             </li>
@@ -329,8 +329,8 @@
             specifically tailored for a 16x16 pixel context will often be used.
             Additionally, they added an SVG icon that can be resized
             dynamically to fit any icon size needed, but the tradeoff being
-            that it can become unsuitable in some context (e.g., it becomes too
-            small and blurry).
+            that it can become unsuitable in some contexts (e.g., it becomes
+            too small and blurry).
             </li>
           </ul>
           <p>
@@ -430,7 +430,7 @@
             display "fullscreen", or applying a particular screen orientation.
             As long as the application is navigated to URLs that are
             [=URL/within scope=], the browser will continue to apply the
-            manifest. However, navigating the web applications "out of scope"
+            manifest. However, navigating the web application "out of scope"
             will cause the manifest to no longer be applied, and the browser
             will apply its own defaults. This will cause, for example, the
             application to no longer be displayed in fullscreen, and instead be
@@ -774,7 +774,7 @@
         <p>
           The [=manifest's=] <code><dfn data-export="" data-dfn-for=
           "manifest">start_url</dfn></code> member is a <a>string</a> that
-          represents the <dfn class="export">start URL</dfn> , which is
+          represents the <dfn class="export">start URL</dfn>, which is the
           <a>URL</a> that the developer would prefer the user agent load when
           the user launches the web application (e.g., when the user clicks on
           the icon of the web application from a device's application menu or
@@ -817,7 +817,7 @@
             For example, if the value of [=manifest/start_url=] is
             <samp>../start_point.html</samp>, and the manifest's URL is
             <samp>https://example.com/resources/manifest.webmanifest</samp>,
-            then the result of [=URL parser|parsing=] would be
+            then the result of [=URL Parser|parsing=] would be
             <samp>https://example.com/start_point.html</samp>.
           </p>
         </aside>
@@ -909,7 +909,7 @@
         </p>
         <p>
           To <dfn>process the `id` member</dfn>, given [=ordered map=]
-          |json:JSON|, [=ordered map=] |manifest:ordered map|:
+          |json:ordered map| and [=ordered map=] |manifest:ordered map|:
         </p>
         <ol class="algorithm">
           <li>Set |manifest|["id"] to |manifest|["start_url"].
@@ -1130,7 +1130,7 @@
           <p>
             Since [=manifest/id=] is resolved against [=manifest/start_url=]'s
             [=URL/origin=], providing "../foo", "foo", "/foo", "./foo" all
-            resolves to the same identifier. As such, best practice is to use a
+            resolve to the same identifier. As such, best practice is to use a
             leading "/" to be explicit that the id is a root-relative URL path.
             Also, standard encoding/decoding rules apply to the id processing
             algorithm, as per the [[[URL]]].
@@ -1158,8 +1158,8 @@
           includes a [^meta^] element whose [^meta/name^] attribute is
           "[^meta/name/theme-color^]". However, the user agent SHOULD NOT
           override the [=default theme color=] via a [^meta^] element whose
-          [^meta/name^] attribute is "theme-color" for [=documents=]'
-          [=Document/URL=] are not [=URL/within scope=], since the application
+          [^meta/name^] attribute is "theme-color" for [=documents=] whose
+          [=Document/URL=] is not [=URL/within scope=], since the application
           has no control over these documents.
         </p>
         <p data-cite="CSS-COLOR-4">
@@ -1183,7 +1183,7 @@
         </h3>
         <p>
           The [=manifest's=] <code><dfn data-export="" data-dfn-for=
-          "manifest">`background_color`</dfn></code> member is a
+          "manifest">background_color</dfn></code> member is a
           [=manifest/themeable member=] that describes the expected background
           color of the web application. It repeats what is already available in
           the application stylesheet but can be used by the <a>user agent</a>
@@ -1204,7 +1204,8 @@
         </p>
         <p class="note">
           When [=processing a manifest=], the [=process a color member=]
-          algorithm is used to process [=manifest/background_color=] member.
+          algorithm is used to process the [=manifest/background_color=]
+          member.
         </p>
       </section>
       <section>
@@ -1213,9 +1214,8 @@
         </h3>
         <p>
           The [=manifest's=] <code><dfn data-export="" data-dfn-for=
-          "manifest">shortcuts</dfn></code> member is an [=list=] of
-          <a>shortcut item</a>s that provide access to key tasks within a web
-          application.
+          "manifest">shortcuts</dfn></code> member is a [=list=] of <a>shortcut
+          item</a>s that provide access to key tasks within a web application.
         </p>
         <aside class="note">
           <p>
@@ -1671,7 +1671,7 @@
             whatever manifest, member, or value caused the condition is absent.
           </p>
           <p>
-            The following algorithm provides an <dfn data-dfn-for=
+            The following algorithm provides a <dfn data-dfn-for=
             "application manifest" data-export="">processing
             extension-point</dfn>: other specifications that add new members to
             the manifest are encouraged to hook themselves into this
@@ -1726,8 +1726,8 @@
             </li>
             <li>[=Process the `id` member=] passing |json| and |manifest|.
             </li>
-            <li>If the [=document=]'s [=document|processed manifest=] is not
-            null, and [=document=]'s [=document|processed manifest=]'s id is
+            <li>If the [=document=]'s [=Document/processed manifest=] is not
+            null, and [=document=]'s [=Document/processed manifest=]'s id is
             not [=URL/equal=] to |manifest|["id"], return.
             </li>
             <li>[=Process the `scope` member=] passing |json|, |manifest|, and
@@ -1786,14 +1786,14 @@
             [=string=] |member:string|:
           </p>
           <ol class="algorithm">
-            <li>If |json|[member] doesn't [=map/exist=] or |json|[member] is
-            not a [=string=], return.
+            <li>If |json|[|member|] doesn't [=map/exist=] or |json|[|member|]
+            is not a [=string=], return.
             </li>
             <li>[=Strip leading and trailing ASCII whitespace=] from
             |json|[|member|].
             </li>
             <li>Let |color| be the result of [=CSS/parsing=] the value of
-            |json|[member] as a CSS color.
+            |json|[|member|] as a CSS color.
             </li>
             <li>If |color| is failure, return.
             </li>
@@ -1803,7 +1803,7 @@
             </li>
             <li>If |color| is not [=sRGB=] color, return.
             </li>
-            <li>Set |map|[member] to |color|.
+            <li>Set |map|[|member|] to |color|.
             </li>
           </ol>
         </section>
@@ -1817,7 +1817,7 @@
             [=string=] |member:string|:
           </p>
           <ol class="algorithm">
-            <li>If |json|[|member|] doesn't [=map/exists=] or |json|[|member|]
+            <li>If |json|[|member|] doesn't [=map/exist=] or |json|[|member|]
             is not a [=string=], return.
             </li>
             <li>Let |value:scalar value string| be the result of
@@ -1826,7 +1826,7 @@
             </li>
             <li>[=Strip leading and trailing ASCII whitespace=] from |value|.
             </li>
-            <li>Set |map|[member] to |value|.
+            <li>Set |map|[|member|] to |value|.
             </li>
           </ol>
         </section>
@@ -1979,11 +1979,11 @@
             Updating the manifest
           </h3>
           <p>
-            As specified for [^link/rel/manifest^] link relation, the manifest
-            is fetched and processed on every page load. When [=processing a
-            manifest=] is successful, user agents MAY apply the updated
-            manifest to any current and future <a>application contexts</a>
-            associated with the application.
+            As specified for the [^link/rel/manifest^] link relation, the
+            manifest is fetched and processed on every page load. When
+            [=processing a manifest=] is successful, user agents MAY apply the
+            updated manifest to any current and future <a>application
+            contexts</a> associated with the application.
           </p>
           <p>
             The user agent SHOULD consider a [=manifest image resource=]
@@ -2082,8 +2082,9 @@
         application icon).
       </p>
       <p>
-        A [=manifest image resource=] differs from a [=image resource=] in that
-        it can have an additional [=manifest image resource/purpose=] member.
+        A [=manifest image resource=] differs from an [=image resource=] in
+        that it can have an additional [=manifest image resource/purpose=]
+        member.
       </p>
       <p>
         User agents MAY modify the images associated with a [=manifest image
@@ -2157,10 +2158,9 @@
           be used as a badge or pinned icon with a [=solid fill=], visually
           distinct from an application's full color launch icon. The user agent
           uses the value of the [=manifest image resource/purpose=] member as a
-          hint to determine where and how an [=manifest image
-          resource/purpose=] is displayed. Unless declared otherwise by the
-          developer, a user agent can use an icon for [=icon purpose/any|any
-          purpose=].
+          hint to determine where and how a [=manifest image resource=] is
+          displayed. Unless declared otherwise by the developer, a user agent
+          can use an icon for [=icon purpose/any|any purpose=].
         </p>
         <p>
           The <dfn>icon purposes</dfn> are as follows:
@@ -2190,8 +2190,8 @@
           <dd>
             The user agent is free to display the icon where no [=manifest
             image resource/purpose=] is required. For example, a [=manifest
-            image resource=] with a "any" purpose wouldn't be used in a context
-            where "[=icon purpose/monochrome=]" is required.
+            image resource=] with an "any" purpose wouldn't be used in a
+            context where "[=icon purpose/monochrome=]" is required.
           </dd>
         </dl>
         <p>
@@ -2260,7 +2260,7 @@
             Content-Type: text/html
             Content-Security-Policy: img-src icons.example.com
 
-            &lt;!doctype&gt;
+            &lt;!doctype html&gt;
             &lt;html&gt;
             &lt;link rel="manifest" href="manifest.webmanifest"&gt;
           </pre>
@@ -2506,7 +2506,7 @@
           <li>Let |imageResources:List&lt;Image&nbsp;Resources&gt;| be a new
           [=list=].
           </li>
-          <li>Set |map|[member] to |imageResources|.
+          <li>Set |map|[|member|] to |imageResources|.
           </li>
           <li>If |images| is not [=list=], return.
           </li>
@@ -2669,7 +2669,8 @@
           </li>
           <li>If |url| is not [=URL/within scope=] of |scope|, return failure.
           </li>
-          <li>Let |shortcut:ordered map| be |ordered map| «[ "url" → |url| ]».
+          <li>Let |shortcut:ordered map| be [=ordered map=] «[ "url" → |url|
+          ]».
           </li>
           <li>[=Process a text member=] passing |item|, |shortcut|, and "name".
           </li>
@@ -2717,7 +2718,7 @@
         [=applied=].
       </p>
       <p>
-        Once a web application is [=installed=] it is known as a <dfn class=
+        Once a web application is [=installed=] it is known as an <dfn class=
         "export">installed web application</dfn>: That is, the manifest's
         members, or their defaults, are [=applied=] to the <a>top-level
         traversable</a> of the web application. This distinguishes an installed
@@ -2758,7 +2759,7 @@
         </p>
         <p>
           If the [=manifest/name=] and [=manifest/short_name=] members are
-          missing, empty, or the wrong type, a user agent MAY fallback to the
+          missing, empty, or the wrong type, a user agent MAY fall back to the
           {{Document}} to find suitable replacements for missing manifest
           members (e.g., using `application-name` in place of [=manifest/name=]
           or [=manifest/short_name=]). Alternatively, the user agent SHOULD
@@ -2790,7 +2791,7 @@
         </p>
         <p>
           The steps to <dfn data-lt="launching a web application" data-export=
-          "">launch a web application</dfn> is given by the following
+          "">launch a web application</dfn> are given by the following
           algorithm. The algorithm takes a [=Document/processed manifest=]
           |manifest:processed manifest|, an optional [=URL=] |target URL:URL|,
           an optional [=POST resource=] |POST resource| and returns an
@@ -2820,7 +2821,7 @@
         </ol>
         <p>
           The steps to <dfn data-export="">create a new application
-          context</dfn> is given by the following algorithm. The algorithm
+          context</dfn> are given by the following algorithm. The algorithm
           takes a [=Document/processed manifest=] |manifest:processed
           manifest|, an optional [=URL=] |target URL:URL|, an optional [=POST
           resource=] |POST resource| and returns an [=application context=].
@@ -2869,7 +2870,7 @@
         </h3>
         <p>
           User agents SHOULD provide a mechanism for the user to remove an
-          <a>installed web application</a> application.
+          <a>installed web application</a>.
         </p>
         <p>
           It is RECOMMENDED that at the time of removal, the user agent also
@@ -3058,7 +3059,7 @@
           Opens the web application to look and feel like a standalone native
           application. This can include the application having a different
           window, its own icon in the application launcher, etc. In this mode,
-          the user agent will exclude standard browser UI elements such as an
+          the user agent will exclude standard browser UI elements such as a
           URL bar, but can include other system UI elements such as a status
           bar and/or system back button.
         </dd>
@@ -3090,7 +3091,7 @@
         the browser window, while the [[FULLSCREEN]] API operates on an element
         contained within the viewport. As such, a web application can have its
         <a>display mode</a> set to [=display mode/fullscreen=], while
-        `document.fullScreenElement` returns `null`, and `fullscreenEnabled`
+        `document.fullscreenElement` returns `null`, and `fullscreenEnabled`
         returns `false`.
       </p>
       <p>
@@ -3131,7 +3132,7 @@
       </ol>
       <p>
         The <dfn>steps for determining the web app's chosen display mode</dfn>
-        is given by the following algorithm. The algorithm takes a
+        are given by the following algorithm. The algorithm takes a
         [=Document/processed manifest=] |manifest:processed manifest| and
         returns a [=display mode=].
       </p>
@@ -3235,7 +3236,7 @@
           crafted to indicate that the application was launched from outside
           the browser (e.g., `"url": "/task/?from=homescreen"`). It is also
           conceivable that developers could encode strings into the [=shortcut
-          item/url=] that uniquely identify the user (e.g., a server assigned
+          item/url=] that uniquely identify the user (e.g., a server-assigned
           <abbr>UUID</abbr>). This is fingerprinting/privacy sensitive
           information that the user might not be aware of, and, like an
           identifier encoded into the [=start URL=], it is not cleared when the
@@ -3264,7 +3265,7 @@
         </p>
         <p>
           Web applications will generally contain ECMAScript, HTML, CSS files,
-          and other media, which are executed in a sand-boxed environment. As
+          and other media, which are executed in a sandboxed environment. As
           such, implementors need to be aware of the security implications for
           the types they support. Specifically, implementors need to consider
           the security implications outlined in at least the following
@@ -3331,9 +3332,9 @@
         IANA considerations
       </h2>
       <p>
-        The mime type <code><dfn data-export=
+        The MIME type <code><dfn data-export=
         "">application/manifest+json</dfn></code> is the <dfn data-export=
-        "">application manifest media type</dfn>. Both the mime type and the
+        "">application manifest media type</dfn>. Both the MIME type and the
         `.webmanifest` file extension are <a href=
         "https://www.iana.org/assignments/media-types/application/manifest+json">
         registered</a> with the Internet Assigned Numbers Authority
@@ -3482,7 +3483,7 @@
           </dt>
           <dd>
             See link type "manifest" for details about how a web manifest is
-            [=fetched=] [=processing a manifest|processed=].
+            [=fetched=] and [=processing a manifest|processed=].
           </dd>
         </dl>
       </section>
@@ -3643,7 +3644,7 @@
         <li>Spreading metadata across multiple documents can cause data to fall
         out of sync.
         </li>
-        <li>If the metadata for a web application lives in a HTML document,
+        <li>If the metadata for a web application lives in an HTML document,
         that significantly increases the cost to user agents (and users) of
         checking for updates to the metadata of a site. Since the HTML file is
         likely to change often, it means that a user agent will often have to
@@ -3683,15 +3684,15 @@
         of writing. More information about the proprietary tags can be found in
         the <cite><a href=
         "https://w3c-webmob.github.io/installable-webapps/">Use Cases and
-        Requirements for Installable Web Apps</a></cite> .
+        Requirements for Installable Web Apps</a></cite>.
       </p>
       <p>
         Lastly, this specification does not make the standardized solutions
-        found in [[HTML]] redundant. When members like the `name` or `icons` is
-        missing from the manifest, user agents can search in a manifest's owner
-        [[HTML]] document for things like icons and the application name (or a
-        user agent might even fallback to proprietary tags/metadata, if they
-        are present in a document).
+        found in [[HTML]] redundant. When members like the `name` or `icons`
+        are missing from the manifest, user agents can search in a manifest's
+        owner [[HTML]] document for things like icons and the application name
+        (or a user agent might even fall back to proprietary tags/metadata, if
+        they are present in a document).
       </p>
     </section>
     <section class="appendix informative">
