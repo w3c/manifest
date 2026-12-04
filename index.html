@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en" dir="ltr"><head>
 <meta charset="utf-8">
-<meta name="generator" content="ReSpec 37.7.3">
+<meta name="generator" content="ReSpec 37.8.0">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <style>
 span.example-title{text-transform:none}
@@ -185,7 +185,7 @@ ul.index code{color:inherit}
 .mdn .samsunginternet_android::before{background-image:url(https://www.w3.org/assets/logos/browser-logos/samsung-internet/samsung-internet.svg)}
 .mdn .webview_android::before{background-image:url(https://www.w3.org/assets/logos/browser-logos/android-webview/android-webview.png)}
 </style>
-<meta name="revision" content="0344875711dc31ff3a7bd987ccfa6126851bc48f">
+<meta name="revision" content="1e75ec722aae0c3847b798f212ae6f62e6fcc268">
 <meta name="description" content="This specification defines a JSON-based file format that provides
         developers with a centralized place to put metadata associated with a
         web application. This metadata includes, but is not limited to, the web
@@ -344,9 +344,9 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
   "github": "https://github.com/w3c/manifest/",
   "caniuse": "web-app-manifest",
   "xref": "web-platform",
-  "gitRevision": "0344875711dc31ff3a7bd987ccfa6126851bc48f",
-  "publishISODate": "2026-12-01T00:00:00.000Z",
-  "generatedSubtitle": "W3C Editor's Draft 01 December 2026"
+  "gitRevision": "1e75ec722aae0c3847b798f212ae6f62e6fcc268",
+  "publishISODate": "2026-12-04T00:00:00.000Z",
+  "generatedSubtitle": "W3C Editor's Draft 04 December 2026"
 }</script>
 <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/W3C-ED">
 <link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/dark.css" disabled=""></head>
@@ -354,7 +354,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
     <p class="logos"><a class="logo" href="https://www.w3.org/"><img crossorigin="" alt="W3C" height="48" src="https://www.w3.org/StyleSheets/TR/2021/logos/W3C" width="72">
   </a></p>
     <h1 id="title" class="title">Web Application Manifest</h1> 
-    <p id="w3c-state"><a href="https://www.w3.org/standards/types#ED">W3C Editor's Draft</a> <time class="dt-published" datetime="2026-12-01">01 December 2026</time></p>
+    <p id="w3c-state"><a href="https://www.w3.org/standards/types#ED">W3C Editor's Draft</a> <time class="dt-published" datetime="2026-12-04">04 December 2026</time></p>
     <details open="">
       <summary>More details about this document</summary>
       <dl>
@@ -757,7 +757,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
           <div class="example" id="example-linking-to-a-manifest">
         <div class="marker">
     <a class="self-link" href="#example-linking-to-a-manifest">Example<bdi> 2</bdi></a><span class="example-title">: Linking to a manifest</span>
-  </div> <pre aria-busy="false"><code class="hljs html"><span class="hljs-meta">&lt;!doctype&gt;</span>
+  </div> <pre aria-busy="false"><code class="hljs html"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Racer 3K<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
 
@@ -797,7 +797,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
             two different formats. One is explicitly marked as WebP through the
             <code>type</code> member. If the user agent doesn't support WebP, it can fall
             back to the second icon of the same size. The <a data-link-type="dfn" href="https://mimesniff.spec.whatwg.org/#mime-type" id="ref-for-index-term-mime-type-2">MIME type</a> of
-            this icon can then be either determined via a HTTP header, or can
+            this icon can then be either determined via an HTTP header, or can
             be <a data-lt="computed mime type" data-link-type="dfn" href="https://mimesniff.spec.whatwg.org/#computed-mime-type" id="ref-for-index-term-computed-mime-type-1">sniffed</a> by the user agent
             once the first few bytes of the icon are received.
             </li>
@@ -813,8 +813,8 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
             specifically tailored for a 16x16 pixel context will often be used.
             Additionally, they added an SVG icon that can be resized
             dynamically to fit any icon size needed, but the tradeoff being
-            that it can become unsuitable in some context (e.g., it becomes too
-            small and blurry).
+            that it can become unsuitable in some contexts (e.g., it becomes
+            too small and blurry).
             </li>
           </ul>
           <p>
@@ -919,7 +919,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
             display "fullscreen", or applying a particular screen orientation.
             As long as the application is navigated to URLs that are
             <a data-link-type="dfn|abstract-op" href="#dfn-within-scope" class="internalDFN" id="ref-for-dfn-within-scope-3">within scope</a>, the browser will continue to apply the
-            manifest. However, navigating the web applications "out of scope"
+            manifest. However, navigating the web application "out of scope"
             will cause the manifest to no longer be applied, and the browser
             will apply its own defaults. This will cause, for example, the
             application to no longer be displayed in fullscreen, and instead be
@@ -1552,7 +1552,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
         
         <p>
           The <a data-link-type="dfn|abstract-op" href="#dfn-manifest" class="internalDFN" id="ref-for-dfn-manifest-13">manifest's</a> <code><dfn data-export="" data-dfn-for="manifest" id="dfn-start_url" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">start_url</dfn></code> member is a <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#string" id="ref-for-index-term-string-9">string</a> that
-          represents the <dfn class="export" data-export="" id="dfn-start-url" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">start URL</dfn> , which is
+          represents the <dfn class="export" data-export="" id="dfn-start-url" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">start URL</dfn>, which is the
           <a data-link-type="dfn" href="https://url.spec.whatwg.org/#concept-url" id="ref-for-index-term-url-1">URL</a> that the developer would prefer the user agent load when
           the user launches the web application (e.g., when the user clicks on
           the icon of the web application from a device's application menu or
@@ -1597,7 +1597,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
             For example, if the value of <a data-link-type="dfn|abstract-op" href="#dfn-start_url" class="internalDFN" id="ref-for-dfn-start_url-5"><code>start_url</code></a> is
             <samp>../start_point.html</samp>, and the manifest's URL is
             <samp>https://example.com/resources/manifest.webmanifest</samp>,
-            then the result of <a data-link-type="dfn" data-lt="URL parser" href="https://url.spec.whatwg.org/#concept-url-parser" id="ref-for-index-term-url-parser-4">parsing</a> would be
+            then the result of <a data-link-type="dfn" data-lt="URL Parser" href="https://url.spec.whatwg.org/#concept-url-parser" id="ref-for-index-term-url-parser-4">parsing</a> would be
             <samp>https://example.com/start_point.html</samp>.
           </p>
         </aside>
@@ -1730,18 +1730,18 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
         </p></div>
         <p>
           To <dfn id="dfn-process-the-id-member" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">process the <code>id</code> member</dfn>, given <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#ordered-map" id="ref-for-index-term-ordered-map-13">ordered map</a>
-          <var data-type="JSON">json</var>, <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#ordered-map" id="ref-for-index-term-ordered-map-14">ordered map</a> <var data-type="ordered map">manifest</var>:
+          <var data-type="ordered map">json</var> and <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#ordered-map" id="ref-for-index-term-ordered-map-14">ordered map</a> <var data-type="ordered map">manifest</var>:
         </p>
         <ol class="algorithm">
           <li>Set <var data-type="ordered map">manifest</var>["id"] to <var data-type="ordered map">manifest</var>["start_url"].
           </li>
-          <li>If the type of <var data-type="JSON">json</var>["id"] is not <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#string" id="ref-for-index-term-string-13">string</a>, return.
+          <li>If the type of <var data-type="ordered map">json</var>["id"] is not <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#string" id="ref-for-index-term-string-13">string</a>, return.
           </li>
-          <li>If <var data-type="JSON">json</var>["id"] is the empty string, return.
+          <li>If <var data-type="ordered map">json</var>["id"] is the empty string, return.
           </li>
           <li>Let <var>base origin</var> be <var data-type="ordered map">manifest</var>["start_url"]'s <a data-link-type="dfn" href="https://url.spec.whatwg.org/#concept-url-origin" id="ref-for-index-term-origin-for-url-1">origin</a>.
           </li>
-          <li>Let <var data-type="URL">id</var> be the result of <a data-link-type="dfn" data-lt="URL Parser" href="https://url.spec.whatwg.org/#concept-url-parser" id="ref-for-index-term-url-parser-5">parsing</a> <var data-type="JSON">json</var>["id"]
+          <li>Let <var data-type="URL">id</var> be the result of <a data-link-type="dfn" data-lt="URL Parser" href="https://url.spec.whatwg.org/#concept-url-parser" id="ref-for-index-term-url-parser-5">parsing</a> <var data-type="ordered map">json</var>["id"]
           with <var>base origin</var> as the base URL.
           </li>
           <li>If <var data-type="URL">id</var> is failure, return.
@@ -1764,7 +1764,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
           <table class="data">
             <tbody><tr>
               <th>
-                <var data-type="JSON">json</var>["id"]
+                <var data-type="ordered map">json</var>["id"]
               </th>
               <th>
                 <var data-type="ordered map">manifest</var>["start_url"]
@@ -1953,7 +1953,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
           <p>
             Since <a data-link-type="dfn|abstract-op" href="#dfn-id" class="internalDFN" id="ref-for-dfn-id-4"><code>id</code></a> is resolved against <a data-link-type="dfn|abstract-op" href="#dfn-start_url" class="internalDFN" id="ref-for-dfn-start_url-8"><code>start_url</code></a>'s
             <a data-link-type="dfn" href="https://url.spec.whatwg.org/#concept-url-origin" id="ref-for-index-term-origin-for-url-2">origin</a>, providing "../foo", "foo", "/foo", "./foo" all
-            resolves to the same identifier. As such, best practice is to use a
+            resolve to the same identifier. As such, best practice is to use a
             leading "/" to be explicit that the id is a root-relative URL path.
             Also, standard encoding/decoding rules apply to the id processing
             algorithm, as per the <cite><a data-matched-text="[[[URL]]]" href="https://url.spec.whatwg.org/">URL Standard</a></cite>.
@@ -2022,8 +2022,8 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
           includes a <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/semantics.html#meta" id="ref-for-index-term-meta-element-2">meta</a></code> element whose <code><a data-link-type="element-attr" href="https://html.spec.whatwg.org/multipage/semantics.html#attr-meta-name" id="ref-for-index-term-name-attribute-for-meta-element-1">name</a></code> attribute is
           "<code><a data-link-type="attr-value" href="https://html.spec.whatwg.org/multipage/semantics.html#meta-theme-color" id="ref-for-index-term-theme-color-for-meta-name-1">theme-color</a></code>". However, the user agent <em class="rfc2119">SHOULD NOT</em>
           override the <a data-link-type="dfn|abstract-op" href="#dfn-default-theme-color" class="internalDFN" id="ref-for-dfn-default-theme-color-3">default theme color</a> via a <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/semantics.html#meta" id="ref-for-index-term-meta-element-3">meta</a></code> element whose
-          <code><a data-link-type="element-attr" href="https://html.spec.whatwg.org/multipage/semantics.html#attr-meta-name" id="ref-for-index-term-name-attribute-for-meta-element-2">name</a></code> attribute is "theme-color" for <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-2">documents</a>'
-          <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document-url" id="ref-for-index-term-url-for-document-2">URL</a> are not <a data-link-type="dfn|abstract-op" href="#dfn-within-scope" class="internalDFN" id="ref-for-dfn-within-scope-7">within scope</a>, since the application
+          <code><a data-link-type="element-attr" href="https://html.spec.whatwg.org/multipage/semantics.html#attr-meta-name" id="ref-for-index-term-name-attribute-for-meta-element-2">name</a></code> attribute is "theme-color" for <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-2">documents</a> whose
+          <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document-url" id="ref-for-index-term-url-for-document-2">URL</a> is not <a data-link-type="dfn|abstract-op" href="#dfn-within-scope" class="internalDFN" id="ref-for-dfn-within-scope-7">within scope</a>, since the application
           has no control over these documents.
         </p>
         <p data-cite="CSS-COLOR-4">
@@ -2087,7 +2087,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
         </h3><a class="self-link" href="#background_color-member" aria-label="Permalink for Section 1.13"></a></div>
         
         <p>
-          The <a data-link-type="dfn|abstract-op" href="#dfn-manifest" class="internalDFN" id="ref-for-dfn-manifest-17">manifest's</a> <code><dfn data-export="" data-dfn-for="manifest" id="dfn-background_color" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn"><code>background_color</code></dfn></code> member is a
+          The <a data-link-type="dfn|abstract-op" href="#dfn-manifest" class="internalDFN" id="ref-for-dfn-manifest-17">manifest's</a> <code><dfn data-export="" data-dfn-for="manifest" id="dfn-background_color" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">background_color</dfn></code> member is a
           <a data-link-type="dfn|abstract-op" href="#dfn-themeable-member" class="internalDFN" id="ref-for-dfn-themeable-member-2">themeable member</a> that describes the expected background
           color of the web application. It repeats what is already available in
           the application stylesheet but can be used by the <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#user-agent" id="ref-for-index-term-user-agent-1">user agent</a>
@@ -2107,7 +2107,8 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
         </p>
         <div class="note" role="note" id="issue-container-generatedID-15"><div class="note-title marker" id="h-note-14"><span>Note</span></div><p class="">
           When <a data-link-type="dfn|abstract-op" href="#dfn-processing-a-manifest" class="internalDFN" id="ref-for-dfn-processing-a-manifest-5">processing a manifest</a>, the <a data-link-type="dfn|abstract-op" href="#dfn-process-a-color-member" class="internalDFN" id="ref-for-dfn-process-a-color-member-2">process a color member</a>
-          algorithm is used to process <a data-link-type="dfn|abstract-op" href="#dfn-background_color" class="internalDFN" id="ref-for-dfn-background_color-4"><code>background_color</code></a> member.
+          algorithm is used to process the <a data-link-type="dfn|abstract-op" href="#dfn-background_color" class="internalDFN" id="ref-for-dfn-background_color-4"><code>background_color</code></a>
+          member.
         </p></div>
       </section>
       <aside class="mdn"><details>
@@ -2158,9 +2159,8 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
         </h3><a class="self-link" href="#shortcuts-member" aria-label="Permalink for Section 1.14"></a></div>
         
         <p>
-          The <a data-link-type="dfn|abstract-op" href="#dfn-manifest" class="internalDFN" id="ref-for-dfn-manifest-18">manifest's</a> <code><dfn data-export="" data-dfn-for="manifest" data-plurals="shortcut" id="dfn-shortcuts" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">shortcuts</dfn></code> member is an <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#list" id="ref-for-index-term-list-2">list</a> of
-          <a href="#dfn-shortcut-item" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-shortcut-item-1">shortcut item</a>s that provide access to key tasks within a web
-          application.
+          The <a data-link-type="dfn|abstract-op" href="#dfn-manifest" class="internalDFN" id="ref-for-dfn-manifest-18">manifest's</a> <code><dfn data-export="" data-dfn-for="manifest" data-plurals="shortcut" id="dfn-shortcuts" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">shortcuts</dfn></code> member is a <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#list" id="ref-for-index-term-list-2">list</a> of <a href="#dfn-shortcut-item" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-shortcut-item-1">shortcut
+          item</a>s that provide access to key tasks within a web application.
         </p>
         <div class="note" role="note" id="issue-container-generatedID-16"><div class="note-title marker" id="h-note-15"><span>Note</span></div><aside class="">
           <p>
@@ -2599,7 +2599,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
             whatever manifest, member, or value caused the condition is absent.
           </p>
           <p>
-            The following algorithm provides an <dfn data-dfn-for="application manifest" data-export="" id="dfn-processing-extension-point" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">processing
+            The following algorithm provides a <dfn data-dfn-for="application manifest" data-export="" id="dfn-processing-extension-point" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">processing
             extension-point</dfn>: other specifications that add new members to
             the manifest are encouraged to hook themselves into this
             specification at this point in the algorithm. They <em class="rfc2119">SHOULD NOT</em>
@@ -2650,8 +2650,8 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
             </li>
             <li><a data-link-type="dfn|abstract-op" href="#dfn-process-the-id-member" class="internalDFN" id="ref-for-dfn-process-the-id-member-3">Process the <code>id</code> member</a> passing <var data-type="ordered map">json</var> and <var data-type="ordered map">manifest</var>.
             </li>
-            <li>If the <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-3">document</a>'s <a data-link-type="dfn" data-lt="document" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-4">processed manifest</a> is not
-            null, and <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-5">document</a>'s <a data-link-type="dfn" data-lt="document" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-6">processed manifest</a>'s id is
+            <li>If the <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-3">document</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-1">processed manifest</a> is not
+            null, and <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-4">document</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-2">processed manifest</a>'s id is
             not <a data-link-type="dfn" href="https://url.spec.whatwg.org/#concept-url-equals" id="ref-for-index-term-equal-for-url-2">equal</a> to <var data-type="ordered map">manifest</var>["id"], return.
             </li>
             <li><a data-link-type="dfn|abstract-op" href="#dfn-process-the-scope-member" class="internalDFN" id="ref-for-dfn-process-the-scope-member-1">Process the <code>scope</code> member</a> passing <var data-type="ordered map">json</var>, <var data-type="ordered map">manifest</var>, and
@@ -2686,7 +2686,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
             </li>
             <li>Set <var data-type="ordered map">manifest</var>'s <dfn data-dfn-for="application manifest" id="dfn-client" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">client</dfn> to <var>client</var>.
             </li>
-            <li>Let <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-7">document</a>'s <dfn data-export="" data-dfn-for="Document" id="dfn-processed-manifest" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">
+            <li>Let <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-5">document</a>'s <dfn data-export="" data-dfn-for="Document" id="dfn-processed-manifest" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">
               processed manifest</dfn> be <var data-type="ordered map">manifest</var>.
             </li>
           </ol>
@@ -2709,14 +2709,14 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
             <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#string" id="ref-for-index-term-string-27">string</a> <var data-type="string">member</var>:
           </p>
           <ol class="algorithm">
-            <li>If <var data-type="ordered map">json</var>[member] doesn't <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#map-exists" id="ref-for-index-term-exist-for-map-16">exist</a> or <var data-type="ordered map">json</var>[member] is
-            not a <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#string" id="ref-for-index-term-string-28">string</a>, return.
+            <li>If <var data-type="ordered map">json</var>[<var data-type="string">member</var>] doesn't <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#map-exists" id="ref-for-index-term-exist-for-map-16">exist</a> or <var data-type="ordered map">json</var>[<var data-type="string">member</var>]
+            is not a <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#string" id="ref-for-index-term-string-28">string</a>, return.
             </li>
             <li><a data-link-type="dfn" href="https://infra.spec.whatwg.org/#strip-leading-and-trailing-ascii-whitespace" id="ref-for-index-term-strip-leading-and-trailing-ascii-whitespace-8">Strip leading and trailing ASCII whitespace</a> from
             <var data-type="ordered map">json</var>[<var data-type="string">member</var>].
             </li>
             <li>Let <var>color</var> be the result of <a data-link-type="dfn" href="https://www.w3.org/TR/css-syntax-3/#css-parse-something-according-to-a-css-grammar" id="ref-for-index-term-parsing-for-css-1">parsing</a> the value of
-            <var data-type="ordered map">json</var>[member] as a CSS color.
+            <var data-type="ordered map">json</var>[<var data-type="string">member</var>] as a CSS color.
             </li>
             <li>If <var>color</var> is failure, return.
             </li>
@@ -2726,7 +2726,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
             </li>
             <li>If <var>color</var> is not <a data-link-type="dfn" href="https://www.w3.org/TR/css-color-4/#sRGB-space" id="ref-for-index-term-srgb-6">sRGB</a> color, return.
             </li>
-            <li>Set <var data-type="ordered map">map</var>[member] to <var>color</var>.
+            <li>Set <var data-type="ordered map">map</var>[<var data-type="string">member</var>] to <var>color</var>.
             </li>
           </ol>
         </section>
@@ -2740,7 +2740,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
             <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#string" id="ref-for-index-term-string-29">string</a> <var data-type="string">member</var>:
           </p>
           <ol class="algorithm">
-            <li>If <var data-type="ordered map">json</var>[<var data-type="string">member</var>] doesn't <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#map-exists" id="ref-for-index-term-exist-for-map-17">exists</a> or <var data-type="ordered map">json</var>[<var data-type="string">member</var>]
+            <li>If <var data-type="ordered map">json</var>[<var data-type="string">member</var>] doesn't <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#map-exists" id="ref-for-index-term-exist-for-map-17">exist</a> or <var data-type="ordered map">json</var>[<var data-type="string">member</var>]
             is not a <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#string" id="ref-for-index-term-string-30">string</a>, return.
             </li>
             <li>Let <var data-type="scalar value string">value</var> be the result of
@@ -2748,7 +2748,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
             </li>
             <li><a data-link-type="dfn" href="https://infra.spec.whatwg.org/#strip-leading-and-trailing-ascii-whitespace" id="ref-for-index-term-strip-leading-and-trailing-ascii-whitespace-9">Strip leading and trailing ASCII whitespace</a> from <var data-type="scalar value string">value</var>.
             </li>
-            <li>Set <var data-type="ordered map">map</var>[member] to <var data-type="scalar value string">value</var>.
+            <li>Set <var data-type="ordered map">map</var>[<var data-type="string">member</var>] to <var data-type="scalar value string">value</var>.
             </li>
           </ol>
         </section>
@@ -2759,9 +2759,9 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
           <p>
             The <a data-link-type="dfn|abstract-op" href="#dfn-processing-a-manifest" class="internalDFN" id="ref-for-dfn-processing-a-manifest-7">processing a manifest</a> steps are invoked by [<cite><a class="bibref" data-link-type="biblio" href="#bib-html" title="HTML Standard">HTML</a></cite>]'s
             processing steps for the <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/semantics.html#the-link-element" id="ref-for-index-term-link-element-2">link</a></code> element, in which case <var>client</var>
-            is the <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-8">document</a>'s <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#relevant-settings-object" id="ref-for-index-term-relevant-settings-object-1">relevant settings object</a>. The steps <em class="rfc2119">MAY</em>
+            is the <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-6">document</a>'s <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#relevant-settings-object" id="ref-for-index-term-relevant-settings-object-1">relevant settings object</a>. The steps <em class="rfc2119">MAY</em>
             also be invoked by the user agent to process a manifest without an
-            associated <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-9">document</a>, in which case <var>client</var> is null.
+            associated <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-7">document</a>, in which case <var>client</var> is null.
           </p>
           <p>
             In this case, to match the guarantees made by the corresponding
@@ -2769,7 +2769,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
             some point in the past:
           </p>
           <ul>
-            <li>there was at least one <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-10">document</a> that is <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/browsers.html#same-origin" id="ref-for-index-term-same-origin-3">same origin</a> as
+            <li>there was at least one <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-8">document</a> that is <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/browsers.html#same-origin" id="ref-for-index-term-same-origin-3">same origin</a> as
             <var data-type="URL">document URL</var> that has a <code><a data-link-type="element" href="https://html.spec.whatwg.org/multipage/semantics.html#the-link-element" id="ref-for-index-term-link-element-3">link</a></code> element
             <var data-type="HTMLLinkElement">linkElement</var> with a <code><a data-link-type="element-attr" href="https://html.spec.whatwg.org/multipage/semantics.html#attr-link-rel" id="ref-for-index-term-rel-attribute-for-link-element-1">rel</a></code> of
             <code><a data-link-type="attr-value" href="#dfn-manifest" class="internalDFN" id="ref-for-dfn-manifest-24">manifest</a></code> and a <code><a data-link-type="element-attr" href="https://html.spec.whatwg.org/multipage/semantics.html#attr-link-href" id="ref-for-index-term-href-attribute-for-link-element-1">href</a></code> that resolves to
@@ -2809,7 +2809,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
           </h4><a class="self-link" href="#applying" aria-label="Permalink for Section 1.17.5"></a></div>
           
           <p>
-            A <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-1">processed manifest</a> is <dfn class="export" data-lt="apply|applying|applied" data-export="" id="dfn-apply" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">applied</dfn> to a <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/document-sequences.html#top-level-traversable" id="ref-for-index-term-top-level-traversable-7">top-level traversable</a>,
+            A <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-3">processed manifest</a> is <dfn class="export" data-lt="apply|applying|applied" data-export="" id="dfn-apply" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">applied</dfn> to a <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/document-sequences.html#top-level-traversable" id="ref-for-index-term-top-level-traversable-7">top-level traversable</a>,
             meaning that the members of the <a data-link-type="dfn|abstract-op" href="#dfn-manifest" class="internalDFN" id="ref-for-dfn-manifest-25">manifest</a> are affecting the
             presentation and/or behavior of the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/document-sequences.html#top-level-traversable" id="ref-for-index-term-top-level-traversable-8">top-level traversable</a>.
             Whenever a <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/document-sequences.html#top-level-traversable" id="ref-for-index-term-top-level-traversable-9">top-level traversable</a> is created, the user agent <em class="rfc2119">MAY</em>
@@ -2879,10 +2879,11 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
           </h4><a class="self-link" href="#updating" aria-label="Permalink for Section 1.17.6"></a></div>
           
           <p>
-            As specified for <code><a data-link-type="attr-value" href="#dfn-manifest" class="internalDFN" id="ref-for-dfn-manifest-27">manifest</a></code> link relation, the manifest
-            is fetched and processed on every page load. When <a data-link-type="dfn|abstract-op" href="#dfn-processing-a-manifest" class="internalDFN" id="ref-for-dfn-processing-a-manifest-8">processing a manifest</a> is successful, user agents <em class="rfc2119">MAY</em> apply the updated
-            manifest to any current and future <a href="#dfn-application-context" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-application-context-9">application contexts</a>
-            associated with the application.
+            As specified for the <code><a data-link-type="attr-value" href="#dfn-manifest" class="internalDFN" id="ref-for-dfn-manifest-27">manifest</a></code> link relation, the
+            manifest is fetched and processed on every page load. When
+            <a data-link-type="dfn|abstract-op" href="#dfn-processing-a-manifest" class="internalDFN" id="ref-for-dfn-processing-a-manifest-8">processing a manifest</a> is successful, user agents <em class="rfc2119">MAY</em> apply the
+            updated manifest to any current and future <a href="#dfn-application-context" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-application-context-9">application
+            contexts</a> associated with the application.
           </p>
           <p>
             The user agent <em class="rfc2119">SHOULD</em> consider a <a data-link-type="dfn|abstract-op" href="#dfn-manifest-image-resource" class="internalDFN" id="ref-for-dfn-manifest-image-resource-1">manifest image resource</a>
@@ -2978,8 +2979,9 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
         application icon).
       </p>
       <p>
-        A <a data-link-type="dfn|abstract-op" href="#dfn-manifest-image-resource" class="internalDFN" id="ref-for-dfn-manifest-image-resource-4">manifest image resource</a> differs from a <a data-link-type="dfn" href="https://www.w3.org/TR/image-resource/#dfn-image-resource" id="ref-for-index-term-image-resources-5">image resource</a> in that
-        it can have an additional <a data-link-type="dfn|abstract-op" href="#dfn-purpose" class="internalDFN" id="ref-for-dfn-purpose-1"><code>purpose</code></a> member.
+        A <a data-link-type="dfn|abstract-op" href="#dfn-manifest-image-resource" class="internalDFN" id="ref-for-dfn-manifest-image-resource-4">manifest image resource</a> differs from an <a data-link-type="dfn" href="https://www.w3.org/TR/image-resource/#dfn-image-resource" id="ref-for-index-term-image-resources-5">image resource</a> in
+        that it can have an additional <a data-link-type="dfn|abstract-op" href="#dfn-purpose" class="internalDFN" id="ref-for-dfn-purpose-1"><code>purpose</code></a>
+        member.
       </p>
       <p>
         User agents <em class="rfc2119">MAY</em> modify the images associated with a <a data-link-type="dfn|abstract-op" href="#dfn-manifest-image-resource" class="internalDFN" id="ref-for-dfn-manifest-image-resource-5">manifest image resource</a> to better match the platform's visual style before
@@ -2997,11 +2999,11 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
         <li>If <var>manifest</var>'s <a data-link-type="dfn|abstract-op" href="#dfn-client" class="internalDFN" id="ref-for-dfn-client-1">client</a> is null, return
         null.
           <div class="note" role="note" id="issue-container-generatedID-29"><div class="note-title marker" id="h-note-28"><span>Note</span></div><aside class="" data-cite="SERVICE-WORKERS">
-            When a manifest is processed without an associated <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-11">document</a>,
+            When a manifest is processed without an associated <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-9">document</a>,
             <var>manifest</var>'s <a data-link-type="dfn|abstract-op" href="#dfn-client" class="internalDFN" id="ref-for-dfn-client-2">client</a> is null and no image
             fetch is performed. This ensures that <a data-link-type="dfn" data-lt="enforced" href="https://www.w3.org/TR/CSP3/#enforced" id="ref-for-index-term-enforced-1">enforcement</a> of
             CSP and <a data-link-type="dfn" href="https://www.w3.org/TR/service-workers/#dfn-service-worker" id="ref-for-index-term-service-worker-1">service worker</a> fetch interception, which depend on the
-            <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-12">document</a>'s <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#relevant-settings-object" id="ref-for-index-term-relevant-settings-object-2">relevant settings object</a>, remain in effect.
+            <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-10">document</a>'s <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#relevant-settings-object" id="ref-for-index-term-relevant-settings-object-2">relevant settings object</a>, remain in effect.
           </aside></div>
         </li>
         <li>Let <var>request</var> be a new <a data-link-type="dfn" href="https://fetch.spec.whatwg.org/#concept-request" id="ref-for-index-term-request-1">request</a>.
@@ -3020,7 +3022,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
         This algorithm is intended to be called when a user agent prepares to
         present an installation prompt or creates an <a data-link-type="dfn|abstract-op" href="#dfn-application-context" class="internalDFN" id="ref-for-dfn-application-context-10">application context</a>.
         User agents do not typically call this algorithm during regular page
-        loads. Calling this algorithm requires that the <a data-link-type="dfn|abstract-op" href="#dfn-client" class="internalDFN" id="ref-for-dfn-client-4">client</a> be set (i.e., the manifest was <a data-link-type="dfn|abstract-op" data-lt="processing a manifest" href="#dfn-processing-a-manifest" class="internalDFN" id="ref-for-dfn-processing-a-manifest-9">processed</a> in the context of a <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-13">document</a>), which ensures
+        loads. Calling this algorithm requires that the <a data-link-type="dfn|abstract-op" href="#dfn-client" class="internalDFN" id="ref-for-dfn-client-4">client</a> be set (i.e., the manifest was <a data-link-type="dfn|abstract-op" data-lt="processing a manifest" href="#dfn-processing-a-manifest" class="internalDFN" id="ref-for-dfn-processing-a-manifest-9">processed</a> in the context of a <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document" id="ref-for-index-term-document-11">document</a>), which ensures
         that <a data-link-type="dfn" href="https://www.w3.org/TR/CSP3/#content-security-policy" id="ref-for-index-term-content-security-policy-1">Content Security Policy</a> and <a data-link-type="dfn" href="https://www.w3.org/TR/service-workers/#dfn-service-worker" id="ref-for-index-term-service-worker-2">service worker</a> fetch
         interception remain in effect. A normative algorithm for when to call
         this is tracked in issue <a href="https://github.com/w3c/manifest/issues/1216">#1216</a>.
@@ -3046,8 +3048,9 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
           be used as a badge or pinned icon with a <a data-link-type="dfn|abstract-op" href="#dfn-solid-fill" class="internalDFN" id="ref-for-dfn-solid-fill-1">solid fill</a>, visually
           distinct from an application's full color launch icon. The user agent
           uses the value of the <a data-link-type="dfn|abstract-op" href="#dfn-purpose" class="internalDFN" id="ref-for-dfn-purpose-2"><code>purpose</code></a> member as a
-          hint to determine where and how an <a data-link-type="dfn|abstract-op" href="#dfn-purpose" class="internalDFN" id="ref-for-dfn-purpose-3"><code>purpose</code></a> is displayed. Unless declared otherwise by the
-          developer, a user agent can use an icon for <a data-link-type="dfn|abstract-op" data-lt="any" href="#dfn-any" class="internalDFN" id="ref-for-dfn-any-1">any purpose</a>.
+          hint to determine where and how a <a data-link-type="dfn|abstract-op" href="#dfn-manifest-image-resource" class="internalDFN" id="ref-for-dfn-manifest-image-resource-8">manifest image resource</a> is
+          displayed. Unless declared otherwise by the developer, a user agent
+          can use an icon for <a data-link-type="dfn|abstract-op" data-lt="any" href="#dfn-any" class="internalDFN" id="ref-for-dfn-any-1">any purpose</a>.
         </p></div>
         <p>
           The <dfn data-plurals="icon purpose" id="dfn-icon-purposes" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">icon purposes</dfn> are as follows:
@@ -3075,8 +3078,8 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
             <dfn data-dfn-for="icon purpose" id="dfn-any" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">any</dfn> (default)
           </dt>
           <dd>
-            The user agent is free to display the icon where no <a data-link-type="dfn|abstract-op" href="#dfn-purpose" class="internalDFN" id="ref-for-dfn-purpose-4"><code>purpose</code></a> is required. For example, a <a data-link-type="dfn|abstract-op" href="#dfn-manifest-image-resource" class="internalDFN" id="ref-for-dfn-manifest-image-resource-8">manifest image resource</a> with a "any" purpose wouldn't be used in a context
-            where "<a data-link-type="dfn|abstract-op" href="#dfn-monochrome" class="internalDFN" id="ref-for-dfn-monochrome-2">monochrome</a>" is required.
+            The user agent is free to display the icon where no <a data-link-type="dfn|abstract-op" href="#dfn-purpose" class="internalDFN" id="ref-for-dfn-purpose-3"><code>purpose</code></a> is required. For example, a <a data-link-type="dfn|abstract-op" href="#dfn-manifest-image-resource" class="internalDFN" id="ref-for-dfn-manifest-image-resource-9">manifest image resource</a> with an "any" purpose wouldn't be used in a
+            context where "<a data-link-type="dfn|abstract-op" href="#dfn-monochrome" class="internalDFN" id="ref-for-dfn-monochrome-2">monochrome</a>" is required.
           </dd>
         </dl>
         <p>
@@ -3142,7 +3145,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
 <span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>text/html
 <span class="hljs-attribute">Content-Security-Policy</span><span class="hljs-punctuation">: </span>img-src icons.example.com
 
-<span class="language-xml"><span class="hljs-meta">&lt;!doctype&gt;</span>
+<span class="language-xml"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
 <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">"manifest"</span> <span class="hljs-attr">href</span>=<span class="hljs-string">"manifest.webmanifest"</span>&gt;</span></span></code></pre>
           <p>
@@ -3373,7 +3376,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
           <li>Let <var data-type="List&lt;Image&nbsp;Resources&gt;">imageResources</var> be a new
           <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#list" id="ref-for-index-term-list-10">list</a>.
           </li>
-          <li>Set <var data-type="ordered map">map</var>[member] to <var data-type="List&lt;Image&nbsp;Resources&gt;">imageResources</var>.
+          <li>Set <var data-type="ordered map">map</var>[<var data-type="string">member</var>] to <var data-type="List&lt;Image&nbsp;Resources&gt;">imageResources</var>.
           </li>
           <li>If <var data-type="list">images</var> is not <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#list" id="ref-for-index-term-list-11">list</a>, return.
           </li>
@@ -3470,7 +3473,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
         </h3><a class="self-link" href="#url-member" aria-label="Permalink for Section 3.4"></a></div>
         
         <p>
-          The <a data-link-type="dfn|abstract-op" href="#dfn-shortcut-item" class="internalDFN" id="ref-for-dfn-shortcut-item-6">shortcut item's</a> <code><dfn data-dfn-for="shortcut item" data-plurals="urls" id="dfn-url" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">url</dfn></code> member is a URL <a data-link-type="dfn|abstract-op" href="#dfn-within-scope-0" class="internalDFN" id="ref-for-dfn-within-scope-0-5">within scope</a> of a <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-2">processed manifest</a> that opens when the
+          The <a data-link-type="dfn|abstract-op" href="#dfn-shortcut-item" class="internalDFN" id="ref-for-dfn-shortcut-item-6">shortcut item's</a> <code><dfn data-dfn-for="shortcut item" data-plurals="urls" id="dfn-url" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">url</dfn></code> member is a URL <a data-link-type="dfn|abstract-op" href="#dfn-within-scope-0" class="internalDFN" id="ref-for-dfn-within-scope-0-5">within scope</a> of a <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-4">processed manifest</a> that opens when the
           associated shortcut is activated.
         </p>
       </section>
@@ -3532,7 +3535,8 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
           </li>
           <li>If <var data-type="URL">url</var> is not <a data-link-type="dfn|abstract-op" href="#dfn-within-scope" class="internalDFN" id="ref-for-dfn-within-scope-8">within scope</a> of <var data-type="URL">scope</var>, return failure.
           </li>
-          <li>Let <var data-type="ordered map">shortcut</var> be <var>ordered map</var> «[ "url" → <var data-type="URL">url</var> ]».
+          <li>Let <var data-type="ordered map">shortcut</var> be <a data-link-type="dfn" href="https://infra.spec.whatwg.org/#ordered-map" id="ref-for-index-term-ordered-map-48">ordered map</a> «[ "url" → <var data-type="URL">url</var>
+          ]».
           </li>
           <li><a data-link-type="dfn|abstract-op" href="#dfn-process-a-text-member" class="internalDFN" id="ref-for-dfn-process-a-text-member-6">Process a text member</a> passing <var data-type="ordered
           map">item</var>, <var data-type="ordered map">shortcut</var>, and "name".
@@ -3587,7 +3591,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
         <a data-link-type="dfn|abstract-op" href="#dfn-apply" class="internalDFN" id="ref-for-dfn-apply-11">applied</a>.
       </p>
       <p>
-        Once a web application is <a data-link-type="dfn|abstract-op" href="#dfn-installed" class="internalDFN" id="ref-for-dfn-installed-2">installed</a> it is known as a <dfn class="export" data-export="" data-plurals="installed web applications" id="dfn-installed-web-application" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">installed web application</dfn>: That is, the manifest's
+        Once a web application is <a data-link-type="dfn|abstract-op" href="#dfn-installed" class="internalDFN" id="ref-for-dfn-installed-2">installed</a> it is known as an <dfn class="export" data-export="" data-plurals="installed web applications" id="dfn-installed-web-application" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">installed web application</dfn>: That is, the manifest's
         members, or their defaults, are <a data-link-type="dfn|abstract-op" href="#dfn-apply" class="internalDFN" id="ref-for-dfn-apply-12">applied</a> to the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/document-sequences.html#top-level-traversable" id="ref-for-index-term-top-level-traversable-19">top-level
         traversable</a> of the web application. This distinguishes an installed
         web application from a traditional bookmark, as opening a web page from
@@ -3627,7 +3631,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
         </p>
         <p>
           If the <a data-link-type="dfn|abstract-op" href="#dfn-name" class="internalDFN" id="ref-for-dfn-name-12"><code>name</code></a> and <a data-link-type="dfn|abstract-op" href="#dfn-short_name" class="internalDFN" id="ref-for-dfn-short_name-10"><code>short_name</code></a> members are
-          missing, empty, or the wrong type, a user agent <em class="rfc2119">MAY</em> fallback to the
+          missing, empty, or the wrong type, a user agent <em class="rfc2119">MAY</em> fall back to the
           <a data-link-type="interface" data-lt="Document" href="https://dom.spec.whatwg.org/#document" id="ref-for-index-term-document-interface-3"><code>Document</code></a> to find suitable replacements for missing manifest
           members (e.g., using <code>application-name</code> in place of <a data-link-type="dfn|abstract-op" href="#dfn-name" class="internalDFN" id="ref-for-dfn-name-13"><code>name</code></a>
           or <a data-link-type="dfn|abstract-op" href="#dfn-short_name" class="internalDFN" id="ref-for-dfn-short_name-11"><code>short_name</code></a>). Alternatively, the user agent <em class="rfc2119">SHOULD</em>
@@ -3649,7 +3653,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
         
         <p>
           At the discretion of the operating system or user agent, run the
-          steps to <a data-link-type="dfn|abstract-op" href="#dfn-launching-a-web-application" class="internalDFN" id="ref-for-dfn-launching-a-web-application-3">launch a web application</a> with a <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-3">processed manifest</a>.
+          steps to <a data-link-type="dfn|abstract-op" href="#dfn-launching-a-web-application" class="internalDFN" id="ref-for-dfn-launching-a-web-application-3">launch a web application</a> with a <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-5">processed manifest</a>.
         </p>
         <div class="note" role="note" id="issue-container-generatedID-38"><div class="note-title marker" id="h-note-37"><span>Note</span></div><p class="">
           This would typically take place when the user selects an
@@ -3657,8 +3661,8 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
           screen, launcher or start menu.
         </p></div>
         <p>
-          The steps to <dfn data-lt="launching a web application|launch a web application" data-export="" id="dfn-launching-a-web-application" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">launch a web application</dfn> is given by the following
-          algorithm. The algorithm takes a <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-4">processed manifest</a>
+          The steps to <dfn data-lt="launching a web application|launch a web application" data-export="" id="dfn-launching-a-web-application" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">launch a web application</dfn> are given by the following
+          algorithm. The algorithm takes a <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-6">processed manifest</a>
           <var data-type="processed manifest">manifest</var>, an optional <a data-link-type="dfn" href="https://url.spec.whatwg.org/#concept-url" id="ref-for-index-term-url-13">URL</a> <var data-type="URL">target URL</var>,
           an optional <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/browsing-the-web.html#post-resource" id="ref-for-index-term-post-resource-1">POST resource</a> <var>POST resource</var> and returns an
           <a data-link-type="dfn|abstract-op" href="#dfn-application-context" class="internalDFN" id="ref-for-dfn-application-context-11">application context</a>.
@@ -3685,8 +3689,8 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
         </ol>
         <p>
           The steps to <dfn data-export="" id="dfn-create-a-new-application-context" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">create a new application
-          context</dfn> is given by the following algorithm. The algorithm
-          takes a <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-5">processed manifest</a> <var data-type="processed
+          context</dfn> are given by the following algorithm. The algorithm
+          takes a <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-7">processed manifest</a> <var data-type="processed
           manifest">manifest</var>, an optional <a data-link-type="dfn" href="https://url.spec.whatwg.org/#concept-url" id="ref-for-index-term-url-14">URL</a> <var data-type="URL">target URL</var>, an optional <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/browsing-the-web.html#post-resource" id="ref-for-index-term-post-resource-2">POST resource</a> <var>POST resource</var> and returns an <a data-link-type="dfn|abstract-op" href="#dfn-application-context" class="internalDFN" id="ref-for-dfn-application-context-12">application context</a>.
         </p>
         <ol class="algorithm">
@@ -3733,7 +3737,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
         
         <p>
           User agents <em class="rfc2119">SHOULD</em> provide a mechanism for the user to remove an
-          <a href="#dfn-installed-web-application" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-installed-web-application-2">installed web application</a> application.
+          <a href="#dfn-installed-web-application" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-installed-web-application-2">installed web application</a>.
         </p>
         <p>
           It is <em class="rfc2119">RECOMMENDED</em> that at the time of removal, the user agent also
@@ -3749,7 +3753,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
       
       <p>
         The <dfn data-dfn-for="manifest" data-lt="navigation scope|navigation scope of a manifest" data-export="" id="dfn-navigation-scope" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">navigation scope of a manifest</dfn> is the
-        "<a data-link-type="dfn|abstract-op" href="#dfn-scope" class="internalDFN" id="ref-for-dfn-scope-7"><code>scope</code></a>" member of a <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-6">processed manifest</a>. The
+        "<a data-link-type="dfn|abstract-op" href="#dfn-scope" class="internalDFN" id="ref-for-dfn-scope-7"><code>scope</code></a>" member of a <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-8">processed manifest</a>. The
         navigation scope is the URLs to which an <a data-link-type="dfn|abstract-op" href="#dfn-application-context" class="internalDFN" id="ref-for-dfn-application-context-13">application context</a> can be
         <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/browsing-the-web.html#navigate" id="ref-for-index-term-navigated-6">navigated</a> while the manifest is <a data-link-type="dfn|abstract-op" href="#dfn-apply" class="internalDFN" id="ref-for-dfn-apply-16">applied</a>.
       </p>
@@ -3806,12 +3810,12 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
       </aside></div>
       <p>
         If the <a data-link-type="dfn|abstract-op" href="#dfn-application-context" class="internalDFN" id="ref-for-dfn-application-context-14">application context</a>'s <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/document-sequences.html#nav-document" id="ref-for-index-term-active-document-for-navigable-3">active document</a>'s
-        <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document-url" id="ref-for-index-term-url-for-document-7">URL</a> is not <a data-link-type="dfn|abstract-op" href="#dfn-within-scope-0" class="internalDFN" id="ref-for-dfn-within-scope-0-7">within scope</a> of the <a data-link-type="dfn|abstract-op" href="#dfn-application-context" class="internalDFN" id="ref-for-dfn-application-context-15">application context</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-7">processed manifest</a>, the user agent <em class="rfc2119">SHOULD</em> show
+        <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document-url" id="ref-for-index-term-url-for-document-7">URL</a> is not <a data-link-type="dfn|abstract-op" href="#dfn-within-scope-0" class="internalDFN" id="ref-for-dfn-within-scope-0-7">within scope</a> of the <a data-link-type="dfn|abstract-op" href="#dfn-application-context" class="internalDFN" id="ref-for-dfn-application-context-15">application context</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-9">processed manifest</a>, the user agent <em class="rfc2119">SHOULD</em> show
         a prominent UI element indicating the <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document-url" id="ref-for-index-term-url-for-document-8">URL</a> or at least its
         <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/browsers.html#concept-origin" id="ref-for-index-term-origin-0-1">origin</a>, including whether it is served over a secure connection.
         This UI <em class="rfc2119">SHOULD</em> differ from any UI used when the <a data-link-type="dfn" href="https://dom.spec.whatwg.org/#concept-document-url" id="ref-for-index-term-url-for-document-9">URL</a> is
         <a data-link-type="dfn|abstract-op" href="#dfn-within-scope-0" class="internalDFN" id="ref-for-dfn-within-scope-0-8">within scope</a> of the <a data-link-type="dfn|abstract-op" href="#dfn-application-context" class="internalDFN" id="ref-for-dfn-application-context-16">application context</a>'s
-        <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-8">processed manifest</a>, in order to make it obvious that the
+        <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-10">processed manifest</a>, in order to make it obvious that the
         user is navigating off scope.
       </p>
       <div class="note" role="note" id="issue-container-generatedID-42"><div class="note-title marker" id="h-note-41"><span>Note</span></div><aside class="">
@@ -3856,7 +3860,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
         
         <p>
           A <dfn id="dfn-deep-link" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">deep link</dfn> is a URL that is <a data-link-type="dfn|abstract-op" href="#dfn-within-scope-0" class="internalDFN" id="ref-for-dfn-within-scope-0-9">within scope</a> of
-          an <a data-link-type="dfn|abstract-op" href="#dfn-installed-web-application" class="internalDFN" id="ref-for-dfn-installed-web-application-3">installed web application</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-9">processed manifest</a>.
+          an <a data-link-type="dfn|abstract-op" href="#dfn-installed-web-application" class="internalDFN" id="ref-for-dfn-installed-web-application-3">installed web application</a>'s <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-11">processed manifest</a>.
         </p>
         <p>
           An <a href="#dfn-application-context" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-application-context-19">application context</a> can be instantiated through a <a href="#dfn-deep-link" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-deep-link-3">deep
@@ -3913,7 +3917,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
           Opens the web application to look and feel like a standalone native
           application. This can include the application having a different
           window, its own icon in the application launcher, etc. In this mode,
-          the user agent will exclude standard browser UI elements such as an
+          the user agent will exclude standard browser UI elements such as a
           URL bar, but can include other system UI elements such as a status
           bar and/or system back button.
         </dd>
@@ -3944,7 +3948,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
         the browser window, while the [<cite><a class="bibref" data-link-type="biblio" href="#bib-fullscreen" title="Fullscreen API Standard">FULLSCREEN</a></cite>] API operates on an element
         contained within the viewport. As such, a web application can have its
         <a href="#dfn-display-mode" class="internalDFN" data-link-type="dfn" id="ref-for-dfn-display-mode-8">display mode</a> set to <a data-link-type="dfn|abstract-op" href="#dfn-fullscreen" class="internalDFN" id="ref-for-dfn-fullscreen-3">fullscreen</a>, while
-        <code>document.fullScreenElement</code> returns <code>null</code>, and <code>fullscreenEnabled</code>
+        <code>document.fullscreenElement</code> returns <code>null</code>, and <code>fullscreenEnabled</code>
         returns <code>false</code>.
       </p></div>
       <p>
@@ -3980,8 +3984,8 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
       </ol>
       <p>
         The <dfn id="dfn-steps-for-determining-the-web-app-s-chosen-display-mode" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">steps for determining the web app's chosen display mode</dfn>
-        is given by the following algorithm. The algorithm takes a
-        <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-10">processed manifest</a> <var data-type="processed manifest">manifest</var> and
+        are given by the following algorithm. The algorithm takes a
+        <a data-link-type="dfn|abstract-op" href="#dfn-processed-manifest" class="internalDFN" id="ref-for-dfn-processed-manifest-12">processed manifest</a> <var data-type="processed manifest">manifest</var> and
         returns a <a data-link-type="dfn|abstract-op" href="#dfn-display-mode" class="internalDFN" id="ref-for-dfn-display-mode-15">display mode</a>.
       </p>
       <ol class="algorithm">
@@ -4079,7 +4083,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
           It's conceivable that a shortcut <a data-link-type="dfn|abstract-op" href="#dfn-url" class="internalDFN" id="ref-for-dfn-url-2"><code>url</code></a> could be
           crafted to indicate that the application was launched from outside
           the browser (e.g., <code>"url": "/task/?from=homescreen"</code>). It is also
-          conceivable that developers could encode strings into the <a data-link-type="dfn|abstract-op" href="#dfn-url" class="internalDFN" id="ref-for-dfn-url-3"><code>url</code></a> that uniquely identify the user (e.g., a server assigned
+          conceivable that developers could encode strings into the <a data-link-type="dfn|abstract-op" href="#dfn-url" class="internalDFN" id="ref-for-dfn-url-3"><code>url</code></a> that uniquely identify the user (e.g., a server-assigned
           <abbr>UUID</abbr>). This is fingerprinting/privacy sensitive
           information that the user might not be aware of, and, like an
           identifier encoded into the <a data-link-type="dfn|abstract-op" href="#dfn-start-url" class="internalDFN" id="ref-for-dfn-start-url-10">start URL</a>, it is not cleared when the
@@ -4107,7 +4111,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
         </p>
         <p>
           Web applications will generally contain ECMAScript, HTML, CSS files,
-          and other media, which are executed in a sand-boxed environment. As
+          and other media, which are executed in a sandboxed environment. As
           such, implementors need to be aware of the security implications for
           the types they support. Specifically, implementors need to consider
           the security implications outlined in at least the following
@@ -4172,7 +4176,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
       </h2><a class="self-link" href="#iana-considerations" aria-label="Permalink for Appendix A."></a></div>
       
       <p>
-        The mime type <code><dfn data-export="" id="dfn-application-manifest-json" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">application/manifest+json</dfn></code> is the <dfn data-export="" id="dfn-application-manifest-media-type" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">application manifest media type</dfn>. Both the mime type and the
+        The MIME type <code><dfn data-export="" id="dfn-application-manifest-json" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">application/manifest+json</dfn></code> is the <dfn data-export="" id="dfn-application-manifest-media-type" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">application manifest media type</dfn>. Both the MIME type and the
         <code>.webmanifest</code> file extension are <a href="https://www.iana.org/assignments/media-types/application/manifest+json">
         registered</a> with the Internet Assigned Numbers Authority
         (<abbr title="Internet Assigned Numbers Authority">IANA</abbr>).
@@ -4318,7 +4322,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
           </dt>
           <dd>
             See link type "manifest" for details about how a web manifest is
-            <a data-link-type="dfn" href="https://fetch.spec.whatwg.org/#concept-fetch" id="ref-for-index-term-fetch-2">fetched</a> <a data-link-type="dfn|abstract-op" data-lt="processing a manifest" href="#dfn-processing-a-manifest" class="internalDFN" id="ref-for-dfn-processing-a-manifest-10">processed</a>.
+            <a data-link-type="dfn" href="https://fetch.spec.whatwg.org/#concept-fetch" id="ref-for-index-term-fetch-2">fetched</a> and <a data-link-type="dfn|abstract-op" data-lt="processing a manifest" href="#dfn-processing-a-manifest" class="internalDFN" id="ref-for-dfn-processing-a-manifest-10">processed</a>.
           </dd>
         </dl>
       </section>
@@ -4481,7 +4485,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
         <li>Spreading metadata across multiple documents can cause data to fall
         out of sync.
         </li>
-        <li>If the metadata for a web application lives in a HTML document,
+        <li>If the metadata for a web application lives in an HTML document,
         that significantly increases the cost to user agents (and users) of
         checking for updates to the metadata of a site. Since the HTML file is
         likely to change often, it means that a user agent will often have to
@@ -4520,15 +4524,15 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
         retire many of the proprietary <code>meta</code> tags plaguing the Web at the time
         of writing. More information about the proprietary tags can be found in
         the <cite><a href="https://w3c-webmob.github.io/installable-webapps/">Use Cases and
-        Requirements for Installable Web Apps</a></cite> .
+        Requirements for Installable Web Apps</a></cite>.
       </p>
       <p>
         Lastly, this specification does not make the standardized solutions
-        found in [<cite><a class="bibref" data-link-type="biblio" href="#bib-html" title="HTML Standard">HTML</a></cite>] redundant. When members like the <code>name</code> or <code>icons</code> is
-        missing from the manifest, user agents can search in a manifest's owner
-        [<cite><a class="bibref" data-link-type="biblio" href="#bib-html" title="HTML Standard">HTML</a></cite>] document for things like icons and the application name (or a
-        user agent might even fallback to proprietary tags/metadata, if they
-        are present in a document).
+        found in [<cite><a class="bibref" data-link-type="biblio" href="#bib-html" title="HTML Standard">HTML</a></cite>] redundant. When members like the <code>name</code> or <code>icons</code>
+        are missing from the manifest, user agents can search in a manifest's
+        owner [<cite><a class="bibref" data-link-type="biblio" href="#bib-html" title="HTML Standard">HTML</a></cite>] document for things like icons and the application name
+        (or a user agent might even fall back to proprietary tags/metadata, if
+        they are present in a document).
       </p>
     </section>
     <section class="appendix informative" id="json-schema"><div class="header-wrapper"><h2 id="e-json-schema"><bdi class="secno">E. </bdi>
@@ -5779,17 +5783,19 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
       <p><b>Referenced in:</b></p>
       <ul class="dfn-panel-refs">
     <li>
-      <a href="#ref-for-dfn-processed-manifest-1" title="§ 1.17.5 Applying the manifest">§ 1.17.5 Applying the manifest</a> 
+      <a href="#ref-for-dfn-processed-manifest-1" title="§ 1.17.1 Processing the manifest">§ 1.17.1 Processing the manifest</a> <a href="#ref-for-dfn-processed-manifest-2" title="Reference 2">(2)</a> 
     </li><li>
-      <a href="#ref-for-dfn-processed-manifest-2" title="§ 3.4 url member">§ 3.4 url member</a> 
+      <a href="#ref-for-dfn-processed-manifest-3" title="§ 1.17.5 Applying the manifest">§ 1.17.5 Applying the manifest</a> 
     </li><li>
-      <a href="#ref-for-dfn-processed-manifest-3" title="§ 4.2 Launching a web application">§ 4.2 Launching a web application</a> <a href="#ref-for-dfn-processed-manifest-4" title="Reference 2">(2)</a> <a href="#ref-for-dfn-processed-manifest-5" title="Reference 3">(3)</a> 
+      <a href="#ref-for-dfn-processed-manifest-4" title="§ 3.4 url member">§ 3.4 url member</a> 
     </li><li>
-      <a href="#ref-for-dfn-processed-manifest-6" title="§ 5. Navigation scope">§ 5. Navigation scope</a> <a href="#ref-for-dfn-processed-manifest-7" title="Reference 2">(2)</a> <a href="#ref-for-dfn-processed-manifest-8" title="Reference 3">(3)</a> 
+      <a href="#ref-for-dfn-processed-manifest-5" title="§ 4.2 Launching a web application">§ 4.2 Launching a web application</a> <a href="#ref-for-dfn-processed-manifest-6" title="Reference 2">(2)</a> <a href="#ref-for-dfn-processed-manifest-7" title="Reference 3">(3)</a> 
     </li><li>
-      <a href="#ref-for-dfn-processed-manifest-9" title="§ 5.2 Deep links">§ 5.2 Deep links</a> 
+      <a href="#ref-for-dfn-processed-manifest-8" title="§ 5. Navigation scope">§ 5. Navigation scope</a> <a href="#ref-for-dfn-processed-manifest-9" title="Reference 2">(2)</a> <a href="#ref-for-dfn-processed-manifest-10" title="Reference 3">(3)</a> 
     </li><li>
-      <a href="#ref-for-dfn-processed-manifest-10" title="§ 6. Display modes">§ 6. Display modes</a> 
+      <a href="#ref-for-dfn-processed-manifest-11" title="§ 5.2 Deep links">§ 5.2 Deep links</a> 
+    </li><li>
+      <a href="#ref-for-dfn-processed-manifest-12" title="§ 6. Display modes">§ 6. Display modes</a> 
     </li>
   </ul> <p><b id="dfn-panel-lt-heading-dfn-processed-manifest">Possible linking syntaxes:</b></p><ul class="dfn-panel-lt" aria-labelledby="dfn-panel-lt-heading-dfn-processed-manifest">
       <li><button type="button" class="dfn-panel-copy-btn">
@@ -6002,7 +6008,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
     </li><li>
       <a href="#ref-for-dfn-manifest-image-resource-4" title="§ 2. Manifest image resources">§ 2. Manifest image resources</a> <a href="#ref-for-dfn-manifest-image-resource-5" title="Reference 2">(2)</a> <a href="#ref-for-dfn-manifest-image-resource-6" title="Reference 3">(3)</a> 
     </li><li>
-      <a href="#ref-for-dfn-manifest-image-resource-7" title="§ 2.1 purpose member">§ 2.1 purpose member</a> <a href="#ref-for-dfn-manifest-image-resource-8" title="Reference 2">(2)</a> 
+      <a href="#ref-for-dfn-manifest-image-resource-7" title="§ 2.1 purpose member">§ 2.1 purpose member</a> <a href="#ref-for-dfn-manifest-image-resource-8" title="Reference 2">(2)</a> <a href="#ref-for-dfn-manifest-image-resource-9" title="Reference 3">(3)</a> 
     </li>
   </ul> 
     </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-fetch-a-manifest-image-resource" aria-label="Details for definition: fetch a manifest image resource">
@@ -6030,7 +6036,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
     <li>
       <a href="#ref-for-dfn-purpose-1" title="§ 2. Manifest image resources">§ 2. Manifest image resources</a> 
     </li><li>
-      <a href="#ref-for-dfn-purpose-2" title="§ 2.1 purpose member">§ 2.1 purpose member</a> <a href="#ref-for-dfn-purpose-3" title="Reference 2">(2)</a> <a href="#ref-for-dfn-purpose-4" title="Reference 3">(3)</a> 
+      <a href="#ref-for-dfn-purpose-2" title="§ 2.1 purpose member">§ 2.1 purpose member</a> <a href="#ref-for-dfn-purpose-3" title="Reference 2">(2)</a> 
     </li>
   </ul> 
     </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-icon-purposes" aria-label="Details for definition: icon purposes">
@@ -6837,11 +6843,11 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
     <li>
       <a href="#ref-for-index-term-document-1" title="§ 1.12 theme_color member">§ 1.12 theme_color member</a> <a href="#ref-for-index-term-document-2" title="Reference 2">(2)</a> 
     </li><li>
-      <a href="#ref-for-index-term-document-3" title="§ 1.17.1 Processing the manifest">§ 1.17.1 Processing the manifest</a> <a href="#ref-for-index-term-document-4" title="Reference 2">(2)</a> <a href="#ref-for-index-term-document-5" title="Reference 3">(3)</a> <a href="#ref-for-index-term-document-6" title="Reference 4">(4)</a> <a href="#ref-for-index-term-document-7" title="Reference 5">(5)</a> 
+      <a href="#ref-for-index-term-document-3" title="§ 1.17.1 Processing the manifest">§ 1.17.1 Processing the manifest</a> <a href="#ref-for-index-term-document-4" title="Reference 2">(2)</a> <a href="#ref-for-index-term-document-5" title="Reference 3">(3)</a> 
     </li><li>
-      <a href="#ref-for-index-term-document-8" title="§ 1.17.4 Processing the manifest without a document">§ 1.17.4 Processing the manifest without a document</a> <a href="#ref-for-index-term-document-9" title="Reference 2">(2)</a> <a href="#ref-for-index-term-document-10" title="Reference 3">(3)</a> 
+      <a href="#ref-for-index-term-document-6" title="§ 1.17.4 Processing the manifest without a document">§ 1.17.4 Processing the manifest without a document</a> <a href="#ref-for-index-term-document-7" title="Reference 2">(2)</a> <a href="#ref-for-index-term-document-8" title="Reference 3">(3)</a> 
     </li><li>
-      <a href="#ref-for-index-term-document-11" title="§ 2. Manifest image resources">§ 2. Manifest image resources</a> <a href="#ref-for-index-term-document-12" title="Reference 2">(2)</a> <a href="#ref-for-index-term-document-13" title="Reference 3">(3)</a> 
+      <a href="#ref-for-index-term-document-9" title="§ 2. Manifest image resources">§ 2. Manifest image resources</a> <a href="#ref-for-index-term-document-10" title="Reference 2">(2)</a> <a href="#ref-for-index-term-document-11" title="Reference 3">(3)</a> 
     </li>
   </ul> 
     </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-index-term-document-interface" aria-label="Details for definition: Document interface">
@@ -7675,7 +7681,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
     </li><li>
       <a href="#ref-for-index-term-ordered-map-45" title="§ 3. Shortcut items">§ 3. Shortcut items</a> 
     </li><li>
-      <a href="#ref-for-index-term-ordered-map-46" title="§ 3.7 Processing shortcut items">§ 3.7 Processing shortcut items</a> <a href="#ref-for-index-term-ordered-map-47" title="Reference 2">(2)</a> 
+      <a href="#ref-for-index-term-ordered-map-46" title="§ 3.7 Processing shortcut items">§ 3.7 Processing shortcut items</a> <a href="#ref-for-index-term-ordered-map-47" title="Reference 2">(2)</a> <a href="#ref-for-index-term-ordered-map-48" title="Reference 3">(3)</a> 
     </li>
   </ul> 
     </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-index-term-parse-json-bytes-to-an-infra-value" aria-label="Details for definition: parse JSON bytes to an Infra value">
@@ -8658,7 +8664,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
     </dd><dt id="bib-csp3">[CSP3]</dt><dd>
       <a href="https://www.w3.org/TR/CSP3/"><cite>Content Security Policy Level 3</cite></a>. Mike West; Antonio Sartori.  W3C. 27 October 2026. W3C Working Draft. URL: <a href="https://www.w3.org/TR/CSP3/">https://www.w3.org/TR/CSP3/</a>
     </dd><dt id="bib-css-color-4">[css-color-4]</dt><dd>
-      <a href="https://www.w3.org/TR/css-color-4/"><cite>CSS Color Module Level 4</cite></a>. Tab Atkins Jr.; Chris Lilley; Lea Verou.  W3C. 23 November 2026. CRD. URL: <a href="https://www.w3.org/TR/css-color-4/">https://www.w3.org/TR/css-color-4/</a>
+      <a href="https://www.w3.org/TR/css-color-4/"><cite>CSS Color Module Level 4</cite></a>. Tab Atkins Jr.; Chris Lilley; Lea Verou.  W3C. 1 December 2026. CRD. URL: <a href="https://www.w3.org/TR/css-color-4/">https://www.w3.org/TR/css-color-4/</a>
     </dd><dt id="bib-css-mime">[CSS-MIME]</dt><dd>
       <a href="https://www.rfc-editor.org/info/rfc2318/"><cite>The text/css Media Type</cite></a>. H. Lie; B. Bos; C. Lilley.  IETF. March 1998. Informational. URL: <a href="https://www.rfc-editor.org/info/rfc2318/">https://www.rfc-editor.org/info/rfc2318/</a>
     </dd><dt id="bib-css-syntax-3">[css-syntax-3]</dt><dd>
