@@ -2696,7 +2696,10 @@
         Installable web applications
       </h2>
       <p>
-        Any website is an <strong>installable web application</strong>.
+        Any website that
+        <a href="#using-a-link-element-to-link-to-a-manifest">links</a> to a
+        [=manifest|web application manifest=] is an <strong>installable web
+        application</strong>.
       </p>
       <p>
         A user agent can provide a way for the end-user to <dfn class="export"
@@ -2704,6 +2707,20 @@
         application on the end-user's device, allowing the user to instantiate
         a new [=top-level traversable=] with the manifest's members
         [=applied=].
+      </p>
+      <p class="note">
+        A user agent can also provide a way for the end-user to install
+        websites that do not link to a [=manifest=]. When installing a website
+        with no manifest, a basic default manifest containing <code>id</code>,
+        <code>start_url</code> and <code>scope</code> members can be generated
+        by executing the [=processing|processing the manifest=] algorithm
+        with both |document URL| and |manifest URL| set to the current document
+        URL, |bodyBytes| set to an empty [=byte sequence=], and |client| set to
+        the document's [=relevant settings object=]. The user agent can also
+        then use <a href="#html-fallbacks">HTML fallbacks</a> for other missing
+        manifest members, and override the default value of the
+        <code>display</code> member with the name of another
+        [=display-modes|display mode=] it supports.
       </p>
       <p>
         Once a web application is [=installed=] it is known as an <dfn class=
@@ -2747,10 +2764,9 @@
         </p>
         <p>
           If the [=manifest/name=] and [=manifest/short_name=] members are
-          missing, empty, or the wrong type, a user agent MAY fall back to the
-          {{Document}} to find suitable replacements for missing manifest
-          members (e.g., using `application-name` in place of [=manifest/name=]
-          or [=manifest/short_name=]). Alternatively, the user agent SHOULD
+          missing, empty, or the wrong type, a user agent MAY
+          <a href="#html-fallbacks">use HTML metadata as a fallback</a>.
+          Alternatively, the user agent SHOULD
           assign a default name (e.g., "Untitled") that follows platform
           conventions. Alternatively, a user agent MAY allow the end-user to
           input some text that can serve as the <a>application's name</a>.
@@ -3182,6 +3198,48 @@
         CSS and scripts via the <a data-xref-type="css-descriptor"
         data-xref-for="@media">`display-mode`</a> media feature.
       </p>
+    </section>
+    <section id="html-fallbacks" class="informative">
+      <h2>HTML metadata fallbacks</h2>
+      <p>
+        If a website does not
+        <a href="#using-a-link-element-to-link-to-a-manifest">link</a> to a
+        [=manifest|web application manifest=], or members of the manifest
+        are missing, a user agent can use HTML metadata as a fallback. The
+        following table suggests HTML tags which can be used as fallbacks for
+        some manifest members:
+      </p>
+      <table class="def">
+        <caption>HTML fallbacks for manifest members</caption>
+        <tr>
+          <th>Manifest member</th>
+          <th>HTML fallback</th>
+        </tr>
+        <tr>
+          <td><code>name</code></td>
+          <td><code>&ltmeta name="application-name"&gt;</code></td>
+        </tr>
+        <tr>
+          <td><code>short_name</code></td>
+          <td><code>&ltmeta name="application-name"&gt;</code></td>
+        </tr>
+        <tr>
+          <td><code>icons</code></td>
+          <td><code>&ltlink rel="icon"&gt</code></td>
+        </tr>
+        <tr>
+          <td><code>theme_color</code></td>
+          <td><code>&ltmeta name="theme-color"&gt</code></td>
+        </tr>
+        <tr>
+          <td><code>lang</code></td>
+          <td><code>&lthtml lang&gt</code></td>
+        </tr>
+        <tr>
+          <td><code>dir</code></td>
+          <td><code>&lthtml dir&gt</code></td>
+        </tr>
+      </table>
     </section>
     <section id="priv-sec">
       <h2>
@@ -3674,10 +3732,10 @@
       <p>
         Lastly, this specification does not make the standardized solutions
         found in [[HTML]] redundant. When members like the `name` or `icons`
-        are missing from the manifest, user agents can search in a manifest's
-        owner [[HTML]] document for things like icons and the application name
-        (or a user agent might even fall back to proprietary tags/metadata, if
-        they are present in a document).
+        are missing from the manifest, user agents can
+        <a href="#html-fallbacks">use HTML metadata as a fallback</a>
+        (or even fall back to proprietary tags/metadata, if they are present in
+        a document).
       </p>
     </section>
     <section class="appendix informative">
