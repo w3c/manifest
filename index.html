@@ -2696,7 +2696,10 @@
         Installable web applications
       </h2>
       <p>
-        Any website is an <strong>installable web application</strong>.
+        Any website that
+        <a href="#using-a-link-element-to-link-to-a-manifest">links</a> to a
+        [=manifest|web application manifest=] is an <strong>installable web
+        application</strong>.
       </p>
       <p>
         A user agent can provide a way for the end-user to <dfn class="export"
@@ -2704,6 +2707,21 @@
         application on the end-user's device, allowing the user to instantiate
         a new [=top-level traversable=] with the manifest's members
         [=applied=].
+      </p>
+      <p>
+        A user agent can also provide a way for the end-user to install
+        websites that do not link to a [=manifest=]. When installing a website
+        with no manifest, a basic default manifest containing <code>id</code>,
+        <code>start_url</code> and <code>scope</code> members can be generated
+        by executing the [=processing|processing the manifest=] algorithm
+        with both |document URL| and |manifest URL| set to the current document
+        URL, |bodyBytes| set to an empty [=byte sequence=], and |client| set to
+        the document's [=relevant settings object=]. The user agent can also
+        then use HTML fallbacks for other missing
+        manifest members, and override the default value of the
+        <code>display</code> member with the name of another
+        [=display-modes|display mode=] it supports. Thus, a user agent can make
+        any website installable.
       </p>
       <p>
         Once a web application is [=installed=] it is known as an <dfn class=
