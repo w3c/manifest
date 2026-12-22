@@ -1741,8 +1741,8 @@
             </li>
             <li>[=Process the `display` member=] passing |json| and |manifest|.
             </li>
-            <li>[=Process image resources=] passing |json|["icons"],
-            |manifest|, |manifest URL|, and "icons".
+            <li>[=Process image resources=] passing |json|["icons"]
+            [=map/with default=] «», |manifest|, |manifest URL|, and "icons".
             </li>
             <li>[=Process a `*_localized` image resource member=] passing
             |json|, |manifest|, "icons_localized", and |manifest URL|.
@@ -2680,8 +2680,8 @@
           <li>[=Process a `*_localized` text member=] passing |item|,
           |shortcut|, "description_localized", and |defaultDirection|.
           </li>
-          <li>[=Process image resources=] passing |item|["icons"], |shortcut|,
-          |manifest URL|, and "icons".
+          <li>[=Process image resources=] passing |item|["icons"]
+          [=map/with default=] «», |shortcut|, |manifest URL|, and "icons".
           </li>
           <li>[=Process a `*_localized` image resource member=] passing |item|,
           |shortcut|, "icons_localized", and |manifest URL|.
