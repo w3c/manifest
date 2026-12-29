@@ -627,7 +627,8 @@
         </aside>
         <p>
           To <dfn>process the `scope` member</dfn>, given [=ordered map=]
-          |json:ordered map| and [=ordered map=] |manifest:ordered map|:
+          |json:ordered map|, [=ordered map=] |manifest:ordered map|, and
+          [=URL=] |manifest URL:URL|:
         </p>
         <ol class="algorithm">
           <li>Set |manifest|["scope"] to the result of [=URL Parser|parsing=]
@@ -2623,7 +2624,7 @@
         <p>
           When <a>shortcut item</a> <var>shortcut</var> having
           <var>manifest</var> is invoked, run the steps to [=launch a web
-          application=] with <var>manifest</var> and <var>shortcut.url</var>.
+          application=] with <var>manifest</var> and <var>shortcut</var>["url"].
         </p>
       </section>
       <section>
